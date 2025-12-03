@@ -74,7 +74,21 @@ public class Main {
                     Thread.sleep(1200);
                     break;
                 case 6:
+                    System.out.print("Ingrese una posicion de la lista: ");
+                    int posc = lea.nextInt();
+                    System.out.print("Ingrese el codigo: ");
+                    int codeIndex = lea.nextInt();
+                    System.out.print("Ingrese el nombre: ");
+                    String nameIndex = lea.next();
+                    try {
 
+                        lista.add(posc, new Nodo(codeIndex, nameIndex));
+                        System.out.println("Nodo insertado correctamente en la posicion " + posc);
+                    } catch (IndexOutOfBoundsException e) {
+                        System.out.println("Error: " + e.getMessage());
+                    }
+
+                    Thread.sleep(1200);
                     break;
                 case 7:
                     System.out.println("Saliendo");

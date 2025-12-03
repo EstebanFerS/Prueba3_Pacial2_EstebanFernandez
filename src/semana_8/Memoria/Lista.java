@@ -59,14 +59,16 @@ public class Lista {
             return true;
         }
 
-        Nodo temp = inicio;
-        while (temp.sigte != null) {
-            if (temp.sigte.codigo == code) {
-                temp.sigte = temp.sigte.sigte;
+        Nodo anterior = inicio;
+        Nodo actual = inicio.sigte;
+        while (actual != null) {
+            if (actual.codigo == code) {
+                anterior.sigte = actual.sigte;
                 size--;
                 return true;
             }
-            temp = temp.sigte;
+            anterior = actual;
+            actual = actual.sigte;
         }
         return false;
     }
@@ -76,10 +78,18 @@ public class Lista {
     }
 
     public void add(int Index, Nodo obj) {
+        if (Index < 0 || Index > size) {
+            throw new IndexOutOfBoundsException("Inidice Fuera de Rango bro");
+        }
+        
         Nodo temp = inicio;
-        for (int i = 0; i < Index; i++) {
+        for (int i = 0; i < Index - 1; i++) {
             temp = temp.sigte;
         }
 
+        obj.sigte = temp.sigte;
+        temp.sigte = obj;
+
+        size++;
     }
 }
